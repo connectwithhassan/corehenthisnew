@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- META TAGS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="dist/css/about.css">
+
+  <title>Coherent HIS | About Us</title>
+  <meta name="description"
+    content="Coherent HIS is your complete clinic management solution with EMR, EPM, and RCM in one intelligent platform." />
+
+    
+  <!-- STYLES -->
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Orlean", sans-serif;
+      /* ✅ Global font */
+      color: #222;
+      line-height: 1.6;
+      background: url('assets/images/Image_fx-10.webp') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Aventa", sans-serif;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: transparent;
+      backdrop-filter: blur(8px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar img {
+      height: 40px;
+    }
+
+    .navbar-center {
+      display: flex;
+      gap: 2rem;
+      background-color: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 12px;
+      padding: 0.5rem 2rem;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .navbar-center a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar-center a:hover,
+    .navbar-center .--is-active {
+      color: #ff6711;
+    }
+
+    .cta-1 {
+      background: transparent;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+   /* .cta-1:hover {
+      background: #e75c0f;
+    }*/
+
+    /* About Section */
+    .about-section {
+      max-width: 100vw;
+      margin: 8rem auto 4rem auto;
+      padding: 4rem 2rem;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      margin-top: 30%;
+      margin-bottom: 0;
+      max-height: 100vh;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20%;
+      padding-bottom: 20%;
+    }
+
+    .about-section h1 {
+      font-size: 4rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: #000;
+    }
+
+    .about-section p {
+      font-size: 1.30rem;
+      font-weight: 400;
+      color: #444;
+      max-width: 85%;
+      font-family: "Aventa", sans-serif;
+      display: flex;
+      align-content: center;
+
+    }
+
+    /* Footer */
+    .footer {
+      background: #111;
+      color: #ccc;
+      padding: 3rem 2rem;
+      margin-top: auto;
+    }
+
+    .footer-text {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-text span {
+      color: #ff6711;
+    }
+
+    .footer-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-center__left-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .footer-center__navigation {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-center__navigation-link {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-center__navigation-link:hover {
+      color: #ff6711;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: #333;
+      margin: 2rem 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-bottom__socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-bottom__socials-link {
+      color: #8A8F8D;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-bottom__socials-link:hover {
+      color: #fff;
+    }
+
+    .footer-bottom__scroll-top {
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom__scroll-top:hover {
+      color: #ff6711;
+    }
+
+    @media (max-width: 768px) {
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-center__navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .navbar-center {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .about-section {
+        margin: 6rem 1rem 2rem 1rem;
+        padding: 2rem 1rem;
+      }
+
+      .about-section h1 {
+        font-size: 2rem;
+      }
+
+      .about-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left" style="">
+      <a href="index.html" aria-label="Return to Homepage">
+        <img src="assets/images/0cd8a88f11716bf084e45604d98ebe66caa495b7.webp" alt="Coherent HIS Logo">
+      </a>
+    </div>
+
+    <div class="navbar-center">
+      <a href="about.html" class="--is-active" >About</a>
+      <a href="features.html" >Features</a>
+      <a href="projects.html">Projects</a>
+      <a href="coming-soon.html">Services</a>
+    </div>
+
+    <div class="navbar-right">
+       <a href="contact.html" aria-label="Let's talk button" class="cta-1 btn-animate-chars">
+        <div class="btn-animate-chars__bg"></div>
+        <span style="color: #000; font-size: 1.2rem" data-button-animate-chars="" class="btn-animate-chars__text" translate="no">Book a demo </span>
+
+        <span class="cta-1__arrow-wrapper">
+          <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M4.46054 0.646175L4.46053 2.42847L9.06702 2.42847L0.152926 10.1178L1.30269 11.4507L10.2168 3.76136L10.2168 8.55799L12.1526 8.55799L12.1526 0.646163L4.46054 0.646175Z"
+              fill="#FF6711" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <div class="about-section" >
+    <h1>About Coherent HIS</h1>
+    <p>
+      Coherent HIS is your complete clinic management solution, combining Electronic Medical Records (EMR), Enterprise
+      Practice Management (EPM), and Revenue Cycle Management (RCM) in one intelligent platform. Built for the Middle
+      East, Coherent simplifies clinical workflows, captures comprehensive patient records, and streamlines revenue
+      cycles—while meeting the strictest Department of Health (DOH), Dubai Health Authority (DHA) and Ministry of Health
+      (MOH) compliance requirements.
+    <p>
+      With advanced features such as AI-Powered Clinical Documentation, integrated laboratory and radiology workflows,
+      medication and allergy management, and robust billing and claims processing, Coherent helps clinics deliver
+      accurate, efficient, and patient-centered care. Secure, intuitive, and scalable, Coherent empowers clinics to
+      enhance patient outcomes, reduce administrative burden, and achieve sustainable growth with confidence.
+    </p>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container" style="max-width: 95%; align-items: flex-center;">
+
+      <!-- Left Section -->
+      <div class="footer-left">
+        <h2 class="footer-heading">
+          Have a healthcare <br />
+          challenge <span>you’d like to solve?</span>
+        </h2>
+
+        <!-- Email -->
+        <div class="footer-email">
+          <svg width="43" height="44" viewBox="0 0 43 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M40.6738 2.90426C34.7073 -3.09065 15.4974 3.91379 13.3281 4.73095C7.3689 6.97904 0.22047 10.4272 0.00574225 14.1062C-0.23835 19.1722 7.34504 24.2456 14.0585 26.2243C14.3815 26.3196 14.7302 26.2243 14.9688 25.9861L27.0303 13.945C27.7479 13.2286 28.9078 13.2286 29.6254 13.945C30.343 14.6614 30.343 15.8193 29.6254 16.5357L17.5327 28.608C17.2941 28.8462 17.1987 29.1943 17.2923 29.5168C19.3001 36.3984 24.5361 43.5 29.3868 43.5C29.4253 43.5 29.4657 43.5 29.5043 43.5C33.3969 43.1922 37.062 34.7971 38.8991 29.8227C39.6956 27.6754 46.4751 8.70129 40.6738 2.90426Z"
+              fill="#FCFCFD" />
+          </svg>
+          <a href="mailto:info@coherenthis.com">info@coherenthis.com</a>
+        </div>
+      </div>
+
+      <!-- ✅ Right Section (Navbar links) -->
+      <nav class="footer-right" style="margin-top: 14%;">
+        <a href="#">About Us</a>
+        <a href="#">Features</a>
+        <a href="#">News</a>
+        <a href="#">Clients</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+
+    <!-- ✅ Bottom Section -->
+    <div class="footer-bottom"
+      style="padding-left: 5%; padding-right: 5%; font-family: 'Aventa', sans-serif; font-size:1.2rem">
+      <p>2025. All rights reserved. Product of <span class="highlight">Teknoloje Solutions LLC</span></p>
+      <p>Developed By <span class="dev">Techmire Solutions</span></p>
+    </div>
+  </footer>
+
+  <style>
+    .footer {
+      background: radial-gradient(circle at top right, #4a2f14, #000);
+      color: #fff;
+      padding: 60px 20px 30px;
+      font-family: "Arial", sans-serif;
+    }
+
+    /* ✅ Main Flex Layout */
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      align-content: center;
+      margin-left: 4%;
+      margin-right: 4%;
+      /* left align items */
+      flex-wrap: nowrap;
+      /* links neeche na gire */
+      gap: 40px;
+      margin-bottom: 30px;
+      /* space before bottom */
+    }
+
+    /* Left Side */
+    .footer-heading {
+      font-family: "Orlean", sans-serif;
+      font-size: 3.2rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      max-width: 80%;
+    }
+
+    .footer-heading span {
+      color: #888;
+    }
+
+    .footer-email {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-family: "Aventa", sans-serif;
+      margin-top: 8%;
+    }
+
+
+    .footer-email a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Right Side (Navbar) */
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-family: "Aventa", sans-serif;
+
+    }
+
+    .footer-right a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.3rem;
+    }
+
+    .footer-right a:hover {
+      color: #ea4723;
+    }
+
+    /* ✅ Bottom Section */
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: #b8b5b5;
+    }
+
+    .footer-bottom .highlight {
+      color: #ea4723;
+    }
+
+    .footer-bottom .dev {
+      color: #ea4723;
+    }
+
+    /* Responsive Fix */
+    @media screen and (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        /* ✅ Mobile me upar neeche */
+        align-items: flex-start;
+      }
+
+      .footer-right {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .footer-heading {
+        font-size: 28px;
+      }
+
+      .footer-email {
+        font-size: 16px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+    }
+  </style>
+
+
+</body>
+
+</html>
