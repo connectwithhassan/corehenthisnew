@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corherenthis </title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dist/css/about.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<style>
+    /* Reset & Base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+
+    }
+
+    body {
+        font-family: "Orlean", sans-serif;
+        background-color: white;
+
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        font-family: "Aventa", sans-serif;
+        align-items: center;
+        padding: 1rem 2rem;
+        background: transparent;
+        backdrop-filter: blur(8px);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar img {
+        height: 40px;
+    }
+
+    .navbar-center {
+        display: flex;
+        gap: 2rem;
+        background-color: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(20px);
+        border-radius: 12px;
+        padding: 0.5rem 2rem;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .navbar-center a {
+        text-decoration: none;
+        color: #111;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .navbar-center a:hover,
+    .navbar-center .--is-active {
+        color: #ff6711;
+    }
+
+    /* Dropdown Styles */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(20px);
+        border-radius: 8px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        min-width: 200px;
+        z-index: 1000;
+        top: 100%;
+        left: 0;
+        padding: 0.5rem 0;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-menu li {
+        list-style: none;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #111;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s;
+    }
+
+    .dropdown-menu a:hover {
+        background-color: rgba(255, 113, 17, 0.1);
+        color: #ff6711;
+    }
+
+    .cta-1 {
+        background: transparent;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+    }
+
+    /* .cta-1:hover {
+      background: #e75c0f;
+    }*/
+
+    /* About Section */
+    .about-section {
+        max-width: 100vw;
+        margin: 8rem auto 4rem auto;
+        padding: 4rem 2rem;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        margin-top: 30%;
+        margin-bottom: 0;
+        max-height: 100vh;
+        text-align: center;
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20%;
+        padding-bottom: 20%;
+    }
+
+    .about-section h1 {
+        font-size: 4rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+        color: #000;
+    }
+
+    .about-section p {
+        font-size: 1.30rem;
+        font-weight: 400;
+        color: #444;
+        max-width: 85%;
+        font-family: "Aventa", sans-serif;
+        display: flex;
+        align-content: center;
+
+    }
+
+    /* Footer */
+    .footer {
+        background: #111;
+        color: #ccc;
+        padding: 3rem 2rem;
+        margin-top: auto;
+    }
+
+    .footer-text {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .footer-text span {
+        color: #ff6711;
+    }
+
+    .footer-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .footer-center__left-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+    }
+
+    .footer-center__navigation {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .footer-center__navigation-link {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .footer-center__navigation-link:hover {
+        color: #ff6711;
+    }
+
+    .footer-divider {
+        height: 1px;
+        background: #333;
+        margin: 2rem 0;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .footer-bottom__socials {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .footer-bottom__socials-link {
+        color: #8A8F8D;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .footer-bottom__socials-link:hover {
+        color: #fff;
+    }
+
+    .footer-bottom__scroll-top {
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer-bottom__scroll-top:hover {
+        color: #ff6711;
+    }
+
+    @media (max-width: 768px) {
+        .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .footer-center__navigation {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .navbar {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .navbar-center {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .about-section {
+            margin: 6rem 1rem 2rem 1rem;
+            padding: 2rem 1rem;
+        }
+
+        .about-section h1 {
+            font-size: 2rem;
+        }
+
+        .about-section p {
+            font-size: 1rem;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(500px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Apply the animation to the elements */
+    .animate-on-load {
+        animation-name: fadeInUp;
+        animation-duration: 1s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
+        opacity: 0;
+        /* Start with opacity 0 to ensure fade-in effect */
+    }
+
+    .animate-delay-1 {
+        animation-delay: 0.3s;
+    }
+
+    .animate-delay-2 {
+        animation-delay: 0.6s;
+    }
+
+    .animate-delay-3 {
+        animation-delay: 0.9s;
+    }
+
+    .portfolio {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100svh;
+        padding: min(12rem, 10vh) min(7rem, 7vh);
+        min-height: 600px;
+        background: #fff
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio {
+            padding: min(9rem, 9vh) 1.2rem min(3rem, 3vh);
+            pointer-events: none
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio {
+            padding: min(9rem, 9vh) 1.2rem min(3rem, 3vh);
+            pointer-events: none
+        }
+    }
+
+    @media screen and (min-width:482px) and (max-width:991px) {
+        .portfolio {
+            padding: min(9rem, 9vh) 2rem min(3rem, 3vh)
+        }
+    }
+
+    @media screen and (max-width:991px) and (orientation:landscape) {
+        .portfolio {
+            min-height: 100vh
+        }
+    }
+
+    .portfolio .portfolio-wrapper {
+        overflow: hidden;
+        border-radius: 3rem;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        will-change: transform;
+        cursor: pointer
+    }
+
+    .portfolio .portfolio-wrapper .portfolio-image-wrapper {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform-origin: bottom
+    }
+
+    .portfolio .portfolio-wrapper .portfolio-image-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: 3rem;
+        background: rgba(0, 0, 0, .699);
+        pointer-events: none;
+        transition: all .6s cubic-bezier(.625, .05, 0, 1)
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .portfolio-image-layer {
+            background: rgba(0, 0, 0, .398)
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .portfolio-image-layer {
+            background: rgba(0, 0, 0, .398)
+        }
+    }
+
+    .portfolio .portfolio-wrapper video {
+        border-radius: 3rem
+    }
+
+    .portfolio .portfolio-wrapper img {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        object-position: center;
+        width: 100%;
+        height: 100%
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel {
+        gap: 28px
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel {
+            gap: 2.8rem;
+            pointer-events: all
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel {
+            gap: 2.8rem;
+            pointer-events: all
+        }
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel .btn-animate-chars__bg {
+        background-color: transparent
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__arrow-wrapper {
+        width: 54px;
+        height: 56px
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__arrow-wrapper {
+            width: 3rem;
+            height: 3.2rem
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__arrow-wrapper {
+            width: 3rem;
+            height: 3.2rem
+        }
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__arrow-wrapper svg {
+        filter: drop-shadow(#fff -56px 0px 0px);
+        -webkit-filter: drop-shadow(#fff -56px 0px 0px)
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__divider {
+        width: 2px;
+        background-color: #fff;
+        height: 32px;
+        transition: transform .6s cubic-bezier(.625, .05, 0, 1)
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__divider {
+            height: 3.2rem
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .cta-1__divider {
+            height: 3.2rem
+        }
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel .btn-animate-chars__text span {
+        color: #fff;
+        font-family: Orlean;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 100%;
+        letter-spacing: 1.44px;
+        text-transform: uppercase
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .btn-animate-chars__text span {
+            letter-spacing: .6px;
+            font-size: 2rem
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel .btn-animate-chars__text span {
+            letter-spacing: .6px;
+            font-size: 2rem
+        }
+    }
+
+    .portfolio .portfolio-wrapper:hover .portfolio-image-layer {
+        background: rgba(0, 0, 0, .398)
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__arrow-wrapper svg {
+        transform: translate(56px, 0)
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__arrow-wrapper svg {
+            transform: translate(0, 0)
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__arrow-wrapper svg {
+            transform: translate(0, 0)
+        }
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__divider {
+        transform: scaleY(.8)
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__divider {
+            transform: scaleY(1)
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover .cta-1__divider {
+            transform: scaleY(1)
+        }
+    }
+
+    .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover [data-button-animate-chars] span {
+        transform: translateY(-1.3em) rotate(.001deg)
+    }
+
+    @media screen and (max-width:991px) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover [data-button-animate-chars] span {
+            transform: translateY(0) rotate(0)
+        }
+    }
+
+    @media screen and (min-width:992px) and (orientation:portrait) {
+        .portfolio .portfolio-wrapper .cta-1.--is-showreel:hover [data-button-animate-chars] span {
+            transform: translateY(0) rotate(0)
+        }
+    }
+
+    .portfolio .portfolio-wrapper[data-showreel-playing=true] .portfolio-image-layer {
+        background: rgba(0, 0, 0, 0)
+    }
+
+    .footer {
+        background: black;
+        color: #fff;
+        padding: 60px 20px 30px;
+        font-family: "Arial", sans-serif;
+        margin-top: auto;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-left: 4%;
+        margin-right: 4%;
+        flex-wrap: nowrap;
+        gap: 40px;
+        margin-bottom: 30px;
+    }
+
+    .footer-heading {
+        font-family: "Orlean", sans-serif;
+        font-size: 3.2rem;
+        font-weight: 500;
+        line-height: 1.1;
+        margin-bottom: 25px;
+        max-width: 80%;
+    }
+
+    .footer-heading span {
+        color: #888;
+    }
+
+    .footer-email {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        font-family: "Aventa", sans-serif;
+        margin-top: 8%;
+    }
+
+    .footer-email a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .footer-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        font-family: "Aventa", sans-serif;
+    }
+
+    .footer-right a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.3rem;
+    }
+
+    .footer-right a:hover {
+        color: #ea4723;
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 14px;
+        color: #b8b5b5;
+    }
+
+    .footer-bottom .highlight,
+    .footer-bottom .dev {
+        color: #ea4723;
+    }
+
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+            border-bottom: 1px solid #9ca3af;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #f97316; /* Orange border on focus */
+        }
+</style>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="navbar-left" style="">
+            <a href="index.html" aria-label="Return to Homepage">
+                <img src="assets/images/0cd8a88f11716bf084e45604d98ebe66caa495b7.webp" alt="Coherent HIS Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            </a>
+            <div class="dropdown">
+                <a>Offerings <span class="text-md">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="Practice management.html">Practice Management</a></li>
+                    <li><a href="electronic-medical-record.html">Electronic Medical Record</a></li>
+                    <li><a href="AI-powered Eligibilty Verification.html">AI-Powered Eligibility
+                            verification</a></li>
+                    <li><a href="Revenune-Cycle-management.html">Revenue Cycle Management</a></li>
+                    <li><a href="Nabidh-Compilance.html">Nabidh Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <a href="#contactform" aria-label="Let's talk button" class="cta-1 btn-animate-chars flex space-x-2">
+                <div class="btn-animate-chars__bg"></div>
+                <span style="color: #000; font-size: 1.2rem" data-button-animate-chars=""
+                    class="btn-animate-chars__text" translate="no">Book a demo </span>
+
+                <span class="cta-1__arrow-wrapper mt-2">
+                    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M4.46054 0.646175L4.46053 2.42847L9.06702 2.42847L0.152926 10.1178L1.30269 11.4507L10.2168 3.76136L10.2168 8.55799L12.1526 8.55799L12.1526 0.646163L4.46054 0.646175Z"
+                            fill="#FF6711" />
+                    </svg>
+                </span>
+            </a>
+        </div>
+    </nav>
+    <section class="hero ">
+        <div class="animate-on-load"
+            style=" position: relative; z-index:50; margin-top:12%; margin-left:5%; text-align: left; max-width:50%">
+            <h1 class="" style="font-family: 'Orlean', sans-serif; font-weight:400; line-height:1.1; font-size:4rem">
+                <span style="font-weight: 500;">Coherent – </span>
+                Redefining Clinical Efficiency with AI-Driven EMR
+            </h1>
+            <br>
+            <p
+                style="font-weight:200; font-family: 'Aventa', sans-serif; line-height:1.3; color:#8A8F8D;  font-size:1.5rem; -webkit-text-stroke: 0.5px black; /* Width and color of the stroke */">
+                Transform patient care, ensure compliance, and optimize practice revenue with an intelligent EMR and
+                practice management platform built exclusively for modern clinics in the Middle East.
+
+            </p>
+
+            <button class=" rounded-full bg-black text-white text-xl"
+                style="font-family:'Aventa', sans-serif; width:250px; padding: 15px 3px; margin-top:20px; ">BOOK A
+                DEMO <span class="text-2xl" style="font-weight:600; color:#ff6711"> ↗</span></button>
+        </div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero_effect" style=""></div>
+    </section>
+
+    <section class="content">
+        <h1 style="line-height: 1.1;" class="text-[2.5rem] md:text-[5.5rem] text-center max-w-[80%]">Modern
+            <span style="font-weight: 500;">Healthcare.</span>
+            Unified Data. Better Outcomes.
+        </h1>
+
+        <p class="mt-10 text-[1.6rem] max-w-[80%] text-center" style="font-family: 'Aventa', sans-serif;">Coherent
+            connects your clinic with UAE health information exchanges (Malaffi, NABIDH & Riayati), ensuring
+            smarter decision-making, stronger compliance, and optimized patient care.</p>
+
+        <button class="mt-10 rounded-full bg-black text-white text-xl"
+            style="font-family:'Aventa', sans-serif; width:200px; padding: 15px 3px; margin-top:20px; ">ABOUT US <span
+                class="text-2xl" style="font-weight:600; color:#ff6711"> ↗</span></button>
+    </section>
+
+    <section class="content bg-cover bg-center bg-no-repeat"
+        style="background-image: url('assets/images/ideas-blur-2.webp');">
+        <div class="bg-cover bg-no-repeat py-20" style="background-image: url(assets/images/ideas-blur-3.webp);">
+            <center>
+                <div class="bg-no-repeat  bg-center" style="background-image:url('assets/images/ideas-blur-2.webp')">
+                    <h1 style="line-height: 1.1;" class="text-[2.5rem] md:text-[5.5rem] text-center max-w-[80%]">
+                        <span style="font-weight: 500;">AI-Powered</span>
+                        Efficiency. Patient-Centered Care.
+                    </h1>
+
+                    <p class="mt-10 text-[1.6rem] max-w-[80%] text-center" style="font-family: 'Aventa', sans-serif;">
+                        Streamline
+                        your clinic operations with intelligent automation—reducing documentation time, boosting
+                        compliance, and
+                        enhancing patient experiences.</p>
+                </div>
+        </div>
+        </center>
+    </section>
+
+    <section style="" class="portfolio" data-fade-in data-fade-in-offset="0" data-fade-autoalpha="0"
+        data-fade-start-mobile="top 60%" data-fade-end-mobile="top 5%" data-force-scroll="true" data-active-bar="3">
+        <div class="portfolio-wrapper" data-showreel-trigger data-showreel-playing="false">
+            <div class="portfolio-image-wrapper" data-fade-element
+                data-fade-clip="polygon(40% 0, 60% 0, 60% 100%, 40% 100%)"
+                data-fade-clip-mobile="polygon(10% 0, 90% 0, 90% 100%, 10% 100%)" data-fade-scale="0.7"
+                data-fade-autoalpha="0">
+                <div class="portfolio-image-layer"></div>
+
+                <video src="https://coherenthis.herbanium.com/wp-content/uploads/2025/07/coherent-video-landscape.mp4"
+                    poster="assets/images/portfolio.webp" id="showreel" muted playsinline loop autoplay></video>
+
+            </div>
+
+            <div data-fade-element data-fade-y="80" data-fade-delay="0.15" aria-label="watch Showreel"
+                class="cta-1 btn-animate-chars --is-showreel" id="showreelBtn" data-vimeo-lightbox-control="open"
+                data-vimeo-lightbox-id="1109046196">
+                <span class="cta-1__arrow-wrapper">
+                    <svg width="54" height="56" viewBox="0 0 54 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M33.9541 8.49061C28.9799 5.65445 25.1162 3.45142 21.9783 2.02226C18.8286 0.587738 16.0946 -0.222376 13.4361 0.0535719C9.21679 0.491528 5.37572 2.67773 2.87258 6.08019C1.29149 8.22934 0.633181 10.9877 0.315943 14.4027C-2.56545e-05 17.804 -1.43457e-05 22.2124 2.04007e-07 27.8818V28.1181C-1.4688e-05 33.7876 -2.6275e-05 38.196 0.315942 41.5973C0.63318 45.0123 1.29149 47.7707 2.87258 49.9198C5.37572 53.3223 9.21679 55.5085 13.4361 55.9464C16.0946 56.2224 18.8286 55.4123 21.9783 53.9777C25.1162 52.5486 28.9799 50.3456 33.954 47.5095L34.1559 47.3943C39.1297 44.5584 42.9935 42.3553 45.8161 40.3859C48.6467 38.4109 50.7332 36.4726 51.8273 34.0459C53.562 30.198 53.562 25.802 51.8273 21.9541C50.7332 19.5274 48.6467 17.5891 45.8161 15.6141C42.9935 13.6447 39.1297 11.4416 34.1558 8.60566L33.9541 8.49061ZM13.8808 4.33825C15.3739 4.18328 17.2453 4.60005 20.1928 5.94251C23.1309 7.28068 26.8252 9.38462 31.9211 12.2902C37.0171 15.1958 40.709 17.3033 43.3511 19.1468C46.0043 20.998 47.2964 22.3852 47.9002 23.7246C49.1274 26.4467 49.1274 29.5533 47.9002 32.2754C47.2964 33.6148 46.0043 35.002 43.3511 36.8532C40.709 38.6967 37.0171 40.8042 31.9211 43.7098C26.8252 46.6154 23.1309 48.7193 20.1928 50.0575C17.2453 51.3999 15.3739 51.8167 13.8808 51.6617C10.8578 51.348 8.11968 49.7829 6.34244 47.3671C5.46987 46.181 4.90135 44.3871 4.60518 41.1988C4.30992 38.0205 4.3077 33.8124 4.3077 28C4.3077 22.1876 4.30992 17.9795 4.60518 14.8012C4.90135 11.6129 5.46987 9.81898 6.34244 8.63291C8.11968 6.21714 10.8578 4.65204 13.8808 4.33825Z"
+                            fill="#FCFCFD" />
+                    </svg>
+                </span>
+
+                <div class="cta-1__divider"></div>
+
+                <span data-button-animate-chars="" class="btn-animate-chars__text" translate="no">watch Showreel</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black text-gray-200 py-8">
+
+        <div class="container mx-auto  py-8">
+            <!-- Section Title -->
+            <h1 style="font-family: 'Orlean', sans-serif;" class="text-4xl lg:text-5xl  text-white text-center mb-12">
+                Benefits
+            </h1>
+
+            <!-- Main Content Section -->
+            <div class="flex flex-col lg:flex-row items-center gap-5 ">
+
+                <!-- Benefits List -->
+                <div style="font-family: 'Aventa', sans-serif;" class="w-full lg:w-[60%]">
+                    <ul class="space-y-0 text-lg lg:text-md list-disc list-inside marker:text-white text-left">
+                        <li class="">Elimination of paper-based workflows</li>
+                        <li class="">Multiple medical center management</li>
+                        <li class="">Improved patient care by providing authorized healthcare professionals with
+                            access to accurate and up-to-date patient information.</li>
+                        <li class="">Efficient collaboration among service excellence, clinical practitioners,
+                            billing professionals and insurance teams</li>
+                        <li class="">Highest Return of Investment</li>
+                        <li class="">Increased efficiency by automating administrative tasks and reducing paperwork.
+                        </li>
+                        <li class="">Improved financial performance by automating billing and revenue cycle
+                            management.</li>
+                        <li class="">Compliance with Dubai Health Authority (DHA) and Department of Health (DOH –
+                            Abu Dhabi) regulations to avoid penalties</li>
+                        <li class="">Delivers both operational and financial benefits</li>
+                    </ul>
+                </div>
+
+                <!-- Image Section -->
+                <div class="w-full lg:w-1/2">
+                    <div class="relative w-full overflow-hidden rounded-2xl shadow-xl">
+                        <img class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-300"
+                            src="assets/images/feature-footer-.webp" alt="Futuristic Medical Lab" />
+                        <div class="absolute inset-0 rounded-2xl ring-2 ring-inset ring-gray-700"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <section id="contactform" class=" bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 md:p-12 lg:p-16 rounded-xl shadow-xl w-full max-w-4xl mx-auto my-12 text-center">
+        <!-- Connect with us header -->
+        <div class="flex items-center justify-center space-x-2 text-orange-500 font-semibold mb-2">
+            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+            <span>Connect with us!</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl  text-gray-800 mb-6">Turn your healthcare vision into outcomes that last.</h1>
+        <div class="border-b border-gray-300 w-24 mx-auto mb-8"></div>
+        
+        <p style="font-family: 'Orlean', sans-serif;" class="text-sm md:text-base text-gray-500 mb-2">
+            <span class="">📧 <span class="underline">info@coherenthis.com</span></span>
+        </p>
+        <h2 class="text-4xl md:text-5xl  text-gray-800 mb-10">Let's talk</h2>
+
+        <!-- Contact Form -->
+        <form style="font-family: 'Aventa', sans-serif;" class="space-y-6 text-left">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <input type="text" id="full-name" placeholder="Full Name" class="w-full bg-transparent outline-none p-2 placeholder-gray-400">
+                </div>
+                <div>
+                    <input type="text" id="company" placeholder="Company" class="w-full bg-transparent outline-none p-2 placeholder-gray-400">
+                </div>
+                <div>
+                    <input type="email" id="email" placeholder="Email" class="w-full bg-transparent outline-none p-2 placeholder-gray-400">
+                </div>
+                <div>
+                    <input type="tel" id="phone" placeholder="Phone" class="w-full bg-transparent outline-none p-2 placeholder-gray-400">
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <p class="font-semibold text-sm text-gray-600 mb-2">I'm interested On</p>
+                <!-- Checkbox options with buttons style -->
+                <div class="flex flex-wrap gap-2 text-sm">
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        Patient Management
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        Electronic Medical Record
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        Pre-authorization & Eligibility Verification
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        Revenue Cycle Management
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        SAFER Compliance
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        E-Prescriptions
+                    </button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-200 transition-colors duration-200">
+                        OIC Meaningful Use Compliance
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <label for="more-details" class="text-sm text-gray-600">TELL US MORE ABOUT YOURSELF!</label>
+                <textarea id="more-details" rows="3" class="w-full bg-transparent outline-none p-2 mt-1"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-gray-900 text-white font-bold py-3 rounded-lg shadow-md hover:bg-gray-800 transition-colors duration-300">
+                SEND
+            </button>
+        </form>
+
+        <!-- Social Media Icons -->
+        <div class="mt-8 flex justify-center space-x-6 text-gray-500">
+            <a href="#" class="text-2xl hover:text-gray-900 transition-colors duration-200" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="#" class="text-2xl hover:text-gray-900 transition-colors duration-200" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="text-2xl hover:text-gray-900 transition-colors duration-200" aria-label="X (Twitter)">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+            <a href="#" class="text-2xl hover:text-gray-900 transition-colors duration-200" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="text-2xl hover:text-gray-900 transition-colors duration-200" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+        <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    </div>
+
+    </section>
+
+
+    <footer class="footer" style="background-color: black;">
+        <div class="footer-container">
+            <div class="footer-left">
+                <h2 class="footer-heading">
+                    Have a healthcare <br />
+                    challenge <span>you’d like to solve?</span>
+                </h2>
+                <div class="footer-email">
+                    <a href="mailto:info@coherenthis.com">info@coherenthis.com</a>
+                </div>
+            </div>
+
+            <nav class="footer-right">
+                <a href="about.html">About Us</a>
+                <a href="features.html">Features</a>
+                <a href="#">News</a>
+                <a href="#">Clients</a>
+                <a href="#contactform">Contact</a>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>2025. All rights reserved. Product of <span class="highlight">Teknoloje Solutions LLC</span></p>
+            <p>Developed By <span class="dev">Techmire Solutions</span></p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
